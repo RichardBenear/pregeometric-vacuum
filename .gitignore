@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+.cache/
+# Bulky fields and raw histories stay out of git (commit SHA-256 manifests instead)
+results/*/partial/
+/local_raw/
