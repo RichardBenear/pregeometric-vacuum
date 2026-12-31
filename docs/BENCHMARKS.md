@@ -1,8 +1,22 @@
 # Benchmarks from the earlier programmes
 
-Results any construction here must reproduce before it claims to give gravity, a light cone or matter. If a check is
-not made, the note says which ones were skipped. Links are pinned to Model-Gc commit
-`665a1dcd2d4bf329691218e081d5e7acd5436807` (2026-12-30). Strength follows Model-Gc's roadmap.
+Use the checks relevant to the observable being claimed. These groups organize evaluation and impose no order
+of emergence. A result about records can stand on its own. A claim about gravity should explain the relevant
+earlier results and distinguish model-specific values from observations.
+
+| Area | What to check |
+|---|---|
+| 1. Microscopic consistency | Stability, conservation, distinguishability and sensitivity to initial conditions |
+| 2. Causal structure | Persistent records, ordering, independent clocks and invariance to update schedules |
+| 3. Geometry | Distances, dimension, isotropy and propagation measured by multiple probes (B7, B8, B10) |
+| 4. Quantum phenomena | Interference, superposition, entanglement, measurement statistics and positivity (B6) |
+| 5. Matter and fields | Stability, mass, inertia, charge and interactions of independent excitations |
+| 6. Gravity | Pair forecasts, light deflection, clock rates and wave response (B1–B8 as applicable) |
+| 7. Cosmology | Expansion, fluctuations, large-scale structure and scale dependence (B9) |
+
+## Historical comparisons
+
+Model-Gc reference state `665a1dcd`. Record relevant checks performed, skipped or inapplicable and why.
 
 | # | Benchmark | Value or test | Main records | Strength |
 |---|---|---|---|---|
@@ -22,4 +36,4 @@ not made, the note says which ones were skipped. Links are pinned to Model-Gc co
 - Absorption/drag gravity defines a rest frame (GC17-25). Scalar gravity bends no light (GC26).
 - CRR rule catalogue: no order-free persistent particle rule with rejoining branches (GC36A-C).
 - Fixed-time CDT does not impose the gravitational constraint (GC122). Everpresent Lambda amplitude ~100x too large (GC144-146).
-- One ordinary fermion repels on random 4D networks; the net sign depends on the field mix (GC202-207).
+- The original Wilson fermion repelled on random 4D networks (GC202–207). Adding the curvature term motivated by the Lichnerowicz identity reversed the sign (GC227–230). The strength still depends on the regulator (GC231–233).

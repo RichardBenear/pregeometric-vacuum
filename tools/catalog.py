@@ -1,11 +1,12 @@
-"""Search and check the study catalog of this repository together with Model-Gc's catalog.
+"""Search the PVP and Model-Gc catalogs and two historical Markdown archives.
 
-  python tools/catalog.py --search <terms>   rows (here and in Model-Gc) containing every term
+  python tools/catalog.py --search <terms>   records containing every term
+  python tools/catalog.py --sync-history     fetch missing archive checkouts with Git
   python tools/catalog.py --check            consistency checks for catalog/index.csv
 
 Model-Gc's RESEARCH_CATALOG.csv is read from, in order: the path in the environment variable PV_MODELGC_PATH (a
 checkout folder), a sibling checkout (../Model-Gc or ../model-gc), or a download of the public file on GitHub
-(cached in .cache/, which is gitignored). Search with --local to skip Model-Gc.
+(cached in .cache/, which is gitignored). Search with --local for PVP only. See docs/LINEAGE.md.
 """
 import csv
 import io
@@ -14,6 +15,11 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+
+if __package__:
+    from .history import search_archives, sync
+else:
+    from history import search_archives, sync
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "catalog" / "index.csv"
@@ -73,6 +79,7 @@ def search(terms, include_modelgc=True):
             if matches(r, terms):
                 hits.append(("Model-Gc", r["id"], r.get("status", ""),
                              r.get("title") or r.get("question") or r.get("finding", ""), r.get("report", "")))
+        hits.extend(search_archives(terms, matches))
     for repo, rid, status, title, report in hits:
         print(f"{repo:<9} {rid:<20} {status[:22]:<22} {title[:90]}")
         print(f"{'':<9} {'':<20} {report}")
@@ -103,8 +110,13 @@ def check():
 
 
 def main(argv):
+    if argv == ["--sync-history"]:
+        return sync()
     if len(argv) >= 2 and argv[0] == "--search":
         terms = [t for t in argv[1:] if t != "--local"]
+        if not terms or not all(t.strip() for t in terms):
+            print("Provide at least one nonempty search term.")
+            return 2
         search(terms, include_modelgc="--local" not in argv)
         return 0
     if argv and argv[0] == "--check":
@@ -118,4 +130,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main(sys.argv[1:]))

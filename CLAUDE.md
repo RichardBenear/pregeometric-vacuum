@@ -2,7 +2,7 @@
 
 Read automatically at the start of every Claude Code session here. **First read [`AGENTS.md`](AGENTS.md)**, the rule
 set shared with Codex/ChatGPT (start-of-session reading, which repository a study belongs in, the prior-work check
-across this repo and Model-Gc, the inputs ledger and status labels). Current state and next steps are in
+across all four research histories, the inputs ledger and status labels). Current state and next steps are in
 `RESEARCH_ROADMAP.md`.
 
 ## What the project is

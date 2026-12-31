@@ -4,14 +4,16 @@
 Started 2026-12-31 as the successor programme to Model G, Model Gc and the Counted-Vacuum Model (CVM). Every model
 here is our construction unless a source is cited.
 
+> Distinguish what exists microscopically from what an observer within the system can measure.
+> A microscopic connection need not transmit an observable signal.
+
 ## Start here
 1. [`RESEARCH_ROADMAP.md`](RESEARCH_ROADMAP.md): one page on the goal, the open questions and what is active.
 2. [`docs/INPUTS_LEDGER.md`](docs/INPUTS_LEDGER.md): what our constructions still supply by hand. Each study should
    remove one input or test one step of emergence.
-3. [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md): results from the earlier programmes that any new construction must
-   reproduce, or explain why it does not.
-4. [`AGENTS.md`](AGENTS.md): the rules every AI follows here, including the prior-work check, which searches this
-   repo and Model-Gc together (`python tools/catalog.py --search <terms>`).
+3. [Working hypotheses](docs/HYPOTHESES.md) and [discussion history](discussions/README.md) for evidence and competing interpretations.
+4. [Benchmarks](docs/BENCHMARKS.md) for checks appropriate to the particular claim.
+5. [Collaboration rules](AGENTS.md) and [four-repository search instructions](docs/LINEAGE.md#searching-the-research-history).
 
 ## Research objectives: the emergent vacuum
 *(Drafted by Codex, adopted by the PI on 2026-12-31.)*
@@ -39,10 +41,14 @@ spacetime.
    stable or persistent microscopic structures and collective behavior.
 6. **Emergence of gravity.** Determine whether gravitational attraction and the geometric relationships described by
    general relativity arise as consequences of the underlying microscopic processes.
-7. **Physical completeness.** Seek a mathematically consistent construction in which physical quantities remain finite
-   without artificial regulators, arbitrary cutoffs or independently imposed corrective terms.
+7. **Physical completeness.** Seek finite physical predictions from the microscopic structure and its interactions.
+   Investigate whether artificial regulators, arbitrary cutoffs and corrective terms can be eliminated. A naturally
+   emerging physical scale or finite information capacity is a welcome result. Track this question from the outset.
 8. **Experimental and computational verification.** Develop falsifiable predictions, test them independently, and
    evaluate the resulting theory against established physical observations and previous computational findings.
+9. **Emergence of observable locality.** Investigate how relationships independent of spatial separation could
+   produce causal structure and finite signal speeds. Ask whether the same processes account for quantum
+   correlations and apparently non-local behavior.
 
 ### Guiding principles
 - Assume as little as possible about the underlying physical reality.
@@ -56,24 +62,27 @@ spacetime.
 ## Relationship to previous research
 The Model G, Model Gc and CVM investigations provide the historical, mathematical and computational foundation for this
 research. Their successful results, failed hypotheses and unresolved questions serve as reference points and
-benchmarks. Links are pinned to fixed commits so they never break; see [`docs/LINEAGE.md`](docs/LINEAGE.md).
+benchmarks. Historical reference states are pinned; see [`docs/LINEAGE.md`](docs/LINEAGE.md).
 
 | Repository | Role from 2026-12-31 |
 |---|---|
 | [RichardBenear/ModelG](https://github.com/RichardBenear/ModelG) | Model G on lattices and hypergraphs (MG studies). Historical. |
-| [RichardBenear/Model-Gc](https://github.com/RichardBenear/Model-Gc) | Model Gc and the CVM: still active for the **mechanism of gravity** (e.g. the origin of the regulator sign, adjacency selection). Studies keep EX-GC numbers there. |
+| [RichardBenear/Model-Gc](https://github.com/RichardBenear/Model-Gc) | Model Gc and the CVM: tests gravity on supplied substrates, including specific regulator or network refinements. Studies keep EX-GC numbers there. |
 | [RichardBenear/cvm-induced-gravity](https://github.com/RichardBenear/cvm-induced-gravity) | The published CVM paper ("Induced Gravity from a Counted-Vacuum Model", Zenodo). |
+| StochasticVacuum | Historical work on stochastic graphs and conserved tokens. |
 | this repository | The pregeometric questions: where space, time, the vacuum and matter come from. Studies are PV001, PV002, ... |
 
 **Which repo does a study go in?** If it takes a substrate (dimension, time direction, network or lattice) as given and
 asks how gravity works on it, it belongs in Model-Gc. If it asks where one of those inputs comes from, it belongs here.
+PVP includes the origins of adjacency, locality and physical finiteness. Cross-reference related work in both
+repositories and keep one primary record per study.
 
 ## Layout
 - `RESEARCH_ROADMAP.md`, `RESEARCH_PROTOCOL.md`, `AGENTS.md`, `CLAUDE.md`, `GATES.md` (confirmatory registrations).
 - `explore/LOG.md`: one pre-run row per exploration.
 - `spec/`: frozen plans. `results/PV###/`: notes and records. `src/`: code. `review/`: reviews (kept verbatim).
-- `docs/`: inputs ledger, benchmarks, lineage, literature. `paper/figures/`: all PNG figures.
-- `catalog/index.csv`: one hand-written row per study; `tools/catalog.py` searches it together with Model-Gc's catalog.
+- `docs/`: inputs ledger, hypotheses, benchmarks, lineage, literature. `discussions/` preserves research decisions. `paper/figures/`: all PNG figures.
+- `catalog/index.csv`: one hand-written row per study; `tools/catalog.py` also searches Model-Gc and available ModelG and StochasticVacuum archives.
 
 ## Status
 Set up 2026-12-31. No studies yet.

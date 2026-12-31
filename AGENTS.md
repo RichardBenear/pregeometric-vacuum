@@ -7,15 +7,15 @@ Model-Gc's `AGENTS.md` (commit 665a1dc).
 ## Start of every session (empty history is the normal case)
 1. Read [`RESEARCH_ROADMAP.md`](RESEARCH_ROADMAP.md) (goal, open questions, active work, deferred items).
 2. Read [`RESEARCH_PROTOCOL.md`](RESEARCH_PROTOCOL.md) (roles, exploratory vs confirmatory track).
-3. Read [`docs/INPUTS_LEDGER.md`](docs/INPUTS_LEDGER.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
-4. For the topic at hand, search both catalogs: `python tools/catalog.py --search <terms>`.
+3. Read [`docs/INPUTS_LEDGER.md`](docs/INPUTS_LEDGER.md) and [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md), then [working hypotheses](docs/HYPOTHESES.md).
+4. For the topic at hand, search PVP, Model-Gc, ModelG and StochasticVacuum: `python tools/catalog.py --search <terms>`.
 
 Do not rely on memory of earlier conversations for what has been done. The catalogs and the notes are the record.
 
 ## Which repository
 A study that takes a substrate as given (dimension, signature, time direction, lattice or network, matter content)
 and asks how gravity works on it belongs in Model-Gc. A study that asks where one of those inputs comes from belongs
-here. If unsure, ask the PI before starting.
+here. This includes the origins of adjacency, observable locality and physical finiteness. If unsure, ask the PI before starting.
 
 ## Prior-work check (required before proposing any run or study)
 Model-Gc twice re-tested something already answered (GC163F repeated GC137). Before recommending a new experiment, in
@@ -24,9 +24,9 @@ the plan and in the message to the PI, include this block:
 ```
 Prior-work check
 - Question (one line):
-- Goal(s) addressed (README goals 1-8) and ledger input(s) it removes or tests:
+- Goal(s) addressed (README goals 1-9) and ledger input(s) it removes or tests:
 - Searches run: python tools/catalog.py --search <terms>   (at least 3 searches, including synonyms)
-- Closest earlier studies, here or in Model-Gc / ModelG (at least 3, with their result in one line each):
+- Closest earlier studies, here or in Model-Gc / ModelG / StochasticVacuum (at least 3, with their result in one line each):
 - What is new here (regime, construction, observable, precision):
 - Could existing data answer it?  yes / partly / no
 - Would the result change our direction?  how
@@ -34,6 +34,7 @@ Prior-work check
 - Recommendation: run / defer / drop
 ```
 
+Check the reported coverage against `docs/LINEAGE.md`. Record inaccessible archives as gaps.
 If a search finds nothing for a term you expected, that is not evidence of novelty: also search the report bodies in
 Model-Gc (`grep -ril <term> results docs spec archive`) and add the missing synonym to `catalog/index.csv` keywords.
 
@@ -47,8 +48,8 @@ work without enough new information. Do not propose a duplicate.
 - **Status labels.** Every claim in a note carries one label: *proved* (analytic, general), *exact in a model*,
   *numerical / model-specific*, *conditional* (needs a stated identification), or *open*. Do not combine results from
   different models unless their shared variables and limits have been identified.
-- **Benchmarks.** A construction that claims to produce gravity, a light cone or matter must be checked against
-  `docs/BENCHMARKS.md`, or the note must say which benchmarks were not checked.
+- **Benchmarks.** Use checks from `docs/BENCHMARKS.md` appropriate to the claim. Identify relevant missing checks.
+  Separate numerical cutoffs from physical scales. Evaluate early emergence on its own terms.
 - **No circularity.** Do not put into the starting assumptions the property a study claims to derive (README guiding
   principles). State plainly where a construction supplies something by hand.
 - **Correlation is not influence.** Keep correlation, shared information, causal influence and propagated response
@@ -59,6 +60,7 @@ work without enough new information. Do not propose a duplicate.
 2. Add or update the study's row in `catalog/index.csv` (status, question, finding, limitations, keywords, related).
 3. `python tools/catalog.py --check` and `python tests/test_catalog.py` must pass.
 4. Update `RESEARCH_ROADMAP.md` if a priority, active study or deferral changed, and the ledger if an input changed.
+   Update `docs/HYPOTHESES.md` when evidence changes an assessment.
 5. When a study is deferred or abandoned without a note, add a catalog row saying so and why.
 
 ## Where things go
@@ -66,7 +68,8 @@ work without enough new information. Do not propose a duplicate.
   agreement.
 - `explore/LOG.md`: one short pre-run row per exploration. `GATES.md`: confirmatory only.
 - `spec/`: frozen plans. `results/PV###/`: notes and records (`partial/` is scratch, gitignored). `src/`: code.
-  `review/`: reviews, verbatim. `docs/`: ledger, benchmarks, lineage, literature. All PNGs in `paper/figures/`.
+  `review/`: reviews, verbatim. `docs/`: ledger, hypotheses, benchmarks, lineage, literature.
+  `discussions/`: research context and decision history. All PNGs in `paper/figures/`.
 - Code or records reused from ModelG, Model-Gc or StochasticVacuum: copy them with source repo, commit and SHA-256
   in `docs/LINEAGE.md`, and revalidate here. Historical results do not transfer to modified code.
 
